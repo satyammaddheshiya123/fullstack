@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-darkroom2;
+  }
+  body {
+    background-image: radial-gradient(
+      circle at 20% 0%,
+      rgba(201, 162, 39, 0.06),
+      transparent 45%
+    );
+  }
+  /* Visible keyboard focus everywhere — never suppressed */
+  :focus-visible {
+    outline: 2px solid #c9a227;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #c9a227;
+    color: #17140f;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-brass/80;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-brass px-6 py-3
+      font-body font-semibold text-darkroom transition-transform duration-200
+      hover:bg-brassLight active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-cream/25 px-6 py-3
+      font-body font-medium text-cream transition-colors duration-200
+      hover:border-brass hover:text-brass;
+  }
+  .spec-row {
+    @apply flex items-center justify-between border-b border-cream/10 py-1.5 font-mono text-xs text-cream/70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
